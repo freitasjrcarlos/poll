@@ -1,0 +1,43 @@
+name: poll-drupal
+recipe: drupal10
+config:
+  webroot: web
+  php: '8.2'
+  database: mysql:8.0
+  xdebug: true
+  composer_version: '2'
+  drush_version: '^12'
+services:
+  appserver:
+    overrides:
+      environment:
+        DRUSH_OPTIONS_URI: http://poll-drupal.lndo.site
+  database:
+    type: mysql:8.0
+    creds:
+      user: drupal
+      password: drupal
+      database: drupal
+    portforward: 3306
+tooling:
+  composer:
+    service: appserver
+  drush:
+    service: appserver
+  drupal:
+    service: appserver
+  mysql:
+    service: database
+  php:
+    service: appserver
+  node:
+    service: appserver
+  npm:
+    service: appserver
+  yarn:
+    service: appserver
+proxy:
+  appserver:
+    - poll-drupal.lndo.site
+  database:
+    - database.poll-drupal.lndo.site:3306
